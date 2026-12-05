@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food App Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14231a,#e9f1ea);--muted:light-dark(#4f5e53,#a3b4a7);--leaf:light-dark(#1d7a3c,#45b96c);--band:light-dark(#1d7a3c,#133d23);--soft:light-dark(#f3f8f3,#16231a);--line:light-dark(#c9d8cc,#2c3d31);--sel:light-dark(#e2f2e5,#1b3a25);--tom:light-dark(#d9411f,#ff6b4a);--note:light-dark(#fff4e0,#2b2412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--band);color:#fff;padding-block:clamp(28px,5vw,56px) clamp(24px,4vw,44px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700}
+header p{margin:0 0 8px;max-width:34em}
+.rules{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px}
+.rules li{padding-left:28px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:16px;border-radius:50%;background:#ffd166}
+.bowl{width:150px;height:auto}
+@media(max-width:600px){.bowl{display:none}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+.track{flex:1;height:10px;border-radius:5px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--leaf);transition:width .3s}
+.count{font-size:15px;white-space:nowrap;color:var(--muted)}
+section.part{padding-block:36px 8px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--leaf);padding-bottom:8px;margin-bottom:8px}
+h2{font-size:clamp(24px,4vw,30px);line-height:1.15;margin:0;letter-spacing:-.01em}
+.pn{font-size:15px;color:var(--muted);white-space:nowrap}
+.intro{background:var(--note);border-radius:12px;padding:14px 16px;margin:16px 0 4px}
+.intro svg{display:block;width:100%;max-width:280px;height:110px;margin:0 auto 10px}
+.intro p{margin:0}
+fieldset{border:0;margin:0;padding:24px 0 8px;border-bottom:1px solid var(--line)}
+legend{font-weight:500;font-size:19px;line-height:1.35;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--muted);margin:2px 0 12px;font-size:16px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts.pics{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--soft);cursor:pointer;line-height:1.35}
+.opt:hover{border-color:var(--leaf)}
+.opt input{width:22px;height:22px;flex:none;accent-color:var(--leaf);margin:0}
+.opt:has(input:checked){border-color:var(--leaf);background:var(--sel)}
+.opt:has(input:focus-visible){outline:3px solid var(--tom);outline-offset:2px}
+.pics .opt{flex-direction:column;align-items:stretch;text-align:left;padding:14px}
+.pics .opt svg{width:100%;height:96px}
+.pics .row{display:flex;gap:10px;align-items:flex-start}
+.pics .row input{margin-top:2px}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+textarea{min-height:110px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--leaf);box-shadow:0 0 0 3px var(--sel)}
+.other{margin-top:8px}
+.done{background:var(--band);color:#fff;margin-top:48px;padding-block:40px 56px}
+.done h2{color:#fff}
+.done p{max-width:36em}
+.done textarea{min-height:260px;font-size:15px;line-height:1.5;background:var(--bg);color:var(--ink);border-color:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+button{font:inherit;font-weight:500;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid #fff;cursor:pointer}
+.go{background:var(--tom);border-color:var(--tom);color:#fff;font-size:18px}
+.ghost{background:transparent;color:#fff}
+button:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.msg{font-weight:500;color:#ffd166}
+.confirm{background:rgba(0,0,0,.25);border-radius:12px;padding:14px 16px;margin-top:14px}
+footer{padding-block:20px;color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>Questions about your healthy food delivery app</h1>
+      <p>I will build you a simple ordering page that opens from your Facebook page. Your answers tell me exactly what to put on it.</p>
+      <ul class="rules">
+        <li>There are no wrong answers.</li>
+        <li>Most questions are just a tap. Pick <b>Not sure</b> if you don't know.</li>
+        <li>You can skip any question.</li>
+        <li>It takes about 10 minutes. Your answers stay saved on this phone or computer if you stop and come back.</li>
+      </ul>
+    </div>
+    <svg class="bowl" viewBox="0 0 150 130" aria-hidden="true">
+      <circle cx="52" cy="52" r="20" fill="#ffd166"/><circle cx="96" cy="44" r="22" fill="#e2462a"/><circle cx="74" cy="34" r="18" fill="#7fd18b"/>
+      <path d="M40 58c8-22 24-28 34-16" stroke="#bff0c6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M104 62c-4-18 8-30 22-26" stroke="#ffb020" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M10 62h130c0 34-28 56-65 56S10 96 10 62z" fill="#fff"/>
+      <path d="M10 62h130c-2 8-6 16-12 22H22c-6-6-10-14-12-22z" fill="#e7efe8"/>
+      <rect x="54" y="116" width="42" height="8" rx="4" fill="#fff"/>
+    </svg>
+  </div>
+</header>
+
+<div class="bar" role="status" aria-live="polite">
+  <div class="wrap">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="count" id="count">0 answered</span>
+  </div>
+</div>
+
+<main class="wrap" id="form"></main>
+
+<section class="done" id="finish">
+  <div class="wrap">
+    <h2>All done? Send me your answers</h2>
+    <p>Tap <b>Copy my answers</b>. Then open WhatsApp or Messenger, paste it into a message to me, and send it.</p>
+    <div class="btns">
+      <button class="go" id="copy" type="button">Copy my answers</button>
+      <span class="msg" id="copymsg" aria-live="polite"></span>
+    </div>
+    <p style="margin-top:20px">If copying does not work, press and hold inside the box below, choose <b>Select all</b>, then <b>Copy</b>.</p>
+    <label for="summary" class="sr" style="position:absolute;left:-9999px">Your answers</label>
+    <textarea id="summary" readonly></textarea>
+    <div class="btns">
+      <button class="ghost" id="reset" type="button">Start again</button>
+    </div>
+    <div class="confirm" id="confirm" hidden>
+      <p style="margin:0 0 4px">This deletes all your answers. Are you sure?</p>
+      <div class="btns" style="margin-top:8px">
+        <button class="go" id="yes" type="button">Yes, delete my answers</button>
+        <button class="ghost" id="no" type="button">No, keep them</button>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Thank you for your time. If anything is confusing, just call me and we'll answer it together.</div></footer>
+
+<script>
+{
+const NS = 'Not sure';
+const PICS = {
+  web: '<svg viewBox="0 0 200 96"><rect x="70" y="4" width="60" height="88" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><rect x="76" y="14" width="48" height="10" rx="3" fill="#1d7a3c" opacity=".25"/><circle cx="100" cy="48" r="14" fill="#7fd18b"/><circle cx="94" cy="44" r="5" fill="#e2462a"/><rect x="80" y="70" width="40" height="10" rx="5" fill="#e2462a"/><path d="M20 30h34M42 20l12 10-12 10" stroke="#1877f2" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="50" width="40" height="28" rx="6" fill="#1877f2"/><text x="28" y="70" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" font-family="sans-serif">f</text></svg>'
+};
+
+// type: text | long | one | many.  other: label of the choice that opens a text box.
+const PARTS = [
+ {t:'About you', qs:[
+  {id:'name', type:'text', q:'What is your name?'},
+  {id:'biz', type:'text', q:'What is your business called?', hint:'If you don\'t have a name yet, leave this empty.'},
+  {id:'phone', type:'text', q:'What phone or WhatsApp number can I reach you on?', hint:'Only so I can call you if something is unclear.'},
+  {id:'now', type:'one', q:'Do you sell food right now?', opts:['Yes, I have a restaurant or kitchen','Yes, I cook and sell from home','No, I am just starting'], other:'Something else'},
+  {id:'city', type:'text', q:'Which city or area is your business in?'}
+ ]},
+ {t:'Your idea', qs:[
+  {id:'idea', type:'long', q:'In your own words, what do you want to make?', hint:'Write it like you would tell a friend. Example: "People see my salads on Facebook, tap a link, choose food, and my delivery boy brings it."'},
+  {id:'like', type:'long', q:'Is there an app or website you like that does something similar? What do you like about it?', hint:'Example: "Foodpanda, because ordering is easy." Write "none" if you can\'t think of one.'}
+ ]},
+ {t:'Your food', qs:[
+  {id:'food', type:'many', q:'What food will you sell?', hint:'Tap all that fit.', opts:['Salads','Lunch or dinner boxes','Juice and smoothies','Diet meals (for example weight loss, keto, for diabetes)','Healthy snacks'], other:'Something else'},
+  {id:'cook', type:'one', q:'Who cooks the food?', hint:'This changes how much work it is to build, so it matters a lot.', opts:['Only me or my own kitchen','Other restaurants or cooks, and I sell their food','Both',NS]},
+  {id:'items', type:'one', q:'About how many different foods will be on your menu?', opts:['Fewer than 10','10 to 30','More than 30',NS]},
+  {id:'change', type:'one', q:'How often does your menu change?', opts:['It stays the same','Some foods change every day','It changes every week',NS]},
+  {id:'cal', type:'one', q:'Should each food show its calories or what is in it?', opts:['Yes, for every food','Only for some foods','No',NS]}
+ ]},
+ {t:'How people will order', introPic:'web', intro:'To keep it quick and low-cost, I plan to make a simple ordering page. You put its link on your Facebook page. Customers tap the link, choose their food, and order. Nothing to download.', qs:[
+  {id:'open', type:'one', q:'Is that OK for you?', opts:['Yes, that is what I want'], other:'No, I imagined something different (tell me what)'},
+  {id:'fb', type:'one', q:'Do you have a Facebook page for your business now?', opts:['Yes','No, but I will make one','No']},
+  {id:'fblink', type:'text', q:'If you have one, paste the link to your Facebook page here.', hint:'On your page, tap Share, then Copy link.'},
+  {id:'today', type:'many', q:'How do people order from you today?', hint:'Tap all that fit.', opts:['Messages on Facebook','Phone calls','WhatsApp','They come to my shop','I do not take orders yet'], other:'Another way'},
+  {id:'perday', type:'one', q:'About how many orders do you get in a day now?', opts:['None yet','1 to 10','11 to 50','More than 50']}
+ ]},
+ {t:'Ordering and paying', qs:[
+  {id:'pre', type:'one', q:'Do customers order ahead of time, or get their food right away?', opts:['They order ahead (for example, order today and get it tomorrow)','They order and get it as soon as it is ready','Both',NS]},
+  {id:'slot', type:'one', q:'When people order ahead, who decides what time the food arrives?', hint:'Skip this if people always get their food right away.', opts:['The customer picks any time they want','The customer picks from times I set (for example 12 to 1pm, or 7 to 8pm)','I decide the time and tell them',NS]},
+  {id:'cutoff', type:'text', q:'How early must people order?', hint:'Example: "By 10pm the night before" or "At least 3 hours before". Skip this if people always get their food right away.'},
+  {id:'hours', type:'text', q:'What days and times do you take orders?', hint:'Example: Every day, 10am to 9pm. Closed on Fridays.'},
+  {id:'pay', type:'many', q:'How will customers pay?', hint:'Payment happens outside the page, so you pay no extra fees.', opts:['Cash when the food arrives','They send money to my mobile wallet number (for example bKash or Nagad)'], other:'Another way'},
+  {id:'fee', type:'one', q:'Will customers pay for delivery?', opts:['No, delivery is free','Yes, one fee for everyone',NS]},
+  {id:'min', type:'text', q:'Is there a smallest order you will accept?', hint:'Example: "At least 2 items", or "No".'}
+ ]},
+ {t:'Delivery', qs:[
+  {id:'rider', type:'one', q:'Who will bring the food to customers?', opts:['My own delivery people','A delivery company','Customers come and pick it up','Not decided yet']},
+  {id:'area', type:'long', q:'Which areas will you deliver to?', hint:'Name the areas, or say how far. Example: "Within 5 km of my kitchen."'}
+ ]},
+ {t:'After it is built', qs:[
+  {id:'edit', type:'one', q:'Do you want to change foods and prices yourself?', opts:['Yes, I want to do it myself','No, I will ask you to do it',NS]},
+  {id:'care', type:'one', q:'Who fixes problems after it is finished?', opts:['I want you to look after it every month','I will call you when something is wrong',NS]}
+ ]},
+ {t:'How it looks', qs:[
+  {id:'logo', type:'one', q:'Do you have a logo?', opts:['Yes','No, I need one','I do not need one']},
+  {id:'colors', type:'text', q:'Are there colours you like for your business?', hint:'Example: green and white.'},
+  {id:'photos', type:'one', q:'Do you have good photos of your food?', opts:['Yes, lots','A few','No, I will take them']},
+  {id:'lang', type:'one', q:'Which language should it be in?', opts:['English','Bangla','Both'], other:'Another language'}
+ ]},
+ {t:'Time and money', qs:[
+  {id:'ready', type:'one', q:'When do you need it ready?', opts:['Within 1 month','In 1 to 3 months','No rush']},
+  {id:'date', type:'text', q:'Is there a special date it must be ready by? Why?', hint:'Example: "My new kitchen opens on 1 March." Leave empty if there is none.'},
+  {id:'budget', type:'one', q:'How much can you spend to build it?', opts:['Tell me the price first','I would rather talk about it on the phone'], other:'I have a set amount (write it here)'},
+  {id:'domain', type:'one', q:'Do you want your own web address, like yourshopname.com?', hint:'Your own address costs a small amount once a year. A free address works too, but looks less professional.', opts:['Yes, my own address','A free address is fine',NS]}
+ ]},
+ {t:'Last questions', qs:[
+  {id:'must', type:'many', q:'These are NOT in the first version, because each one costs extra every month or takes much longer to build. Do you need any of them from day one?', hint:'Tap only the ones you truly cannot start without.', opts:['No, the simple version is fine','An app to download from the Play Store or App Store','Ordering by chatting in Messenger','Paying by card on the page','Watching the delivery person on a map','Text messages (SMS) to customers','Customer accounts with passwords','Meal plans people pay for every month','Discount codes']},
+  {id:'top3', type:'long', q:'If the first version could only do 3 things, what would they be?', hint:'This is the most useful question for me. Example: 1. Show my menu  2. Take orders  3. Cash on delivery.'},
+  {id:'else', type:'long', q:'Anything else you want me to know?'}
+ ]}
+];
+
+const ALL = PARTS.flatMap(p => p.qs);
+const KEY = 'food-app-questions-v2';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = o => typeof o === 'string' ? o : o.v;
+
+function optHtml(q, o, i) {
+  const t = q.type === 'one' ? 'radio' : 'checkbox';
+  const id = q.id + '_' + i;
+  if (q.pics) return `<label class="opt" for="${id}">${PICS[o.p]}<span class="row"><input type="${t}" id="${id}" name="${q.id}" value="${esc(o.v)}"><span>${esc(o.v)}</span></span></label>`;
+  return `<label class="opt" for="${id}"><input type="${t}" id="${id}" name="${q.id}" value="${esc(val(o))}"><span>${esc(val(o))}</span></label>`;
+}
+
+function qHtml(q) {
+  const hint = q.hint ? `<p class="hint">${esc(q.hint)}</p>` : '';
+  let body = '';
+  if (q.type === 'text') body = `<input type="text" id="${q.id}" name="${q.id}" aria-label="${esc(q.q)}">`;
+  else if (q.type === 'long') body = `<textarea id="${q.id}" name="${q.id}" aria-label="${esc(q.q)}"></textarea>`;
+  else {
+    const opts = q.opts.slice();
+    if (q.other) opts.push(q.other);
+    body = `<div class="opts${q.pics ? ' pics' : ''}">${opts.map((o, i) => optHtml(q, o, i)).join('')}</div>`;
+    if (q.other) body += `<input type="text" class="other" id="${q.id}_o" data-o="${q.id}" placeholder="Write it here" aria-label="${esc(q.other)}" hidden>`;
+  }
+  return `<fieldset id="q-${q.id}"><legend>${esc(q.q)}</legend>${hint}${body}</fieldset>`;
+}
+
+document.getElementById('form').innerHTML = PARTS.map((p, i) =>
+  `<section class="part"><div class="ph"><h2>${esc(p.t)}</h2><span class="pn">Part ${i + 1} of ${PARTS.length}</span></div>${p.intro ? `<div class="intro">${p.introPic ? PICS[p.introPic] : ''}<p>${esc(p.intro)}</p></div>` : ''}${p.qs.map(qHtml).join('')}</section>`
+).join('');
+
+const form = document.getElementById('form');
+
+function restore() {
+  for (const q of ALL) {
+    const v = S[q.id];
+    if (q.type === 'text' || q.type === 'long') { document.getElementById(q.id).value = v || ''; continue; }
+    const vals = Array.isArray(v) ? v : (v ? [v] : []);
+    form.querySelectorAll(`input[name="${q.id}"]`).forEach(inp => { inp.checked = vals.includes(inp.value); });
+    if (q.other) {
+      const o = document.getElementById(q.id + '_o');
+      o.value = S[q.id + '_o'] || '';
+      o.hidden = !vals.includes(q.other);
+    }
+  }
+}
+
+function read(q) {
+  if (q.type === 'text' || q.type === 'long') return document.getElementById(q.id).value;
+  const c = [...form.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i => i.value);
+  return q.type === 'one' ? (c[0] || '') : c;
+}
+
+function answered(q) {
+  const v = S[q.id];
+  return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+}
+
+function answerText(q) {
+  const v = S[q.id];
+  let list = Array.isArray(v) ? v.slice() : (v ? [v] : []);
+  if (q.other && list.includes(q.other)) {
+    const o = (S[q.id + '_o'] || '').trim();
+    list = list.map(x => x === q.other ? (o ? q.other.replace(/ \(write it here\)/, '') + ': ' + o : q.other) : x);
+  }
+  return list.map(x => String(x).trim()).filter(Boolean);
+}
+
+function summary() {
+  const out = ['ANSWERS: HEALTHY FOOD DELIVERY APP', ''];
+  PARTS.forEach((p, i) => {
+    out.push(`--- Part ${i + 1}: ${p.t} ---`);
+    for (const q of p.qs) {
+      const a = answerText(q);
+      out.push(q.q);
+      out.push(a.length ? a.map(x => '  > ' + x).join('\n') : '  > (skipped)');
+      out.push('');
+    }
+  });
+  return out.join('\n');
+}
+
+function update() {
+  const n = ALL.filter(answered).length;
+  document.getElementById('fill').style.width = (n / ALL.length * 100) + '%';
+  document.getElementById('count').textContent = `${n} of ${ALL.length} answered`;
+  document.getElementById('summary').value = summary();
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  update();
+}
+
+form.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.o) { S[t.dataset.o + '_o'] = t.value; save(); return; }
+  const q = ALL.find(x => x.id === t.name);
+  if (!q) return;
+  S[q.id] = read(q);
+  if (q.other) {
+    const sel = Array.isArray(S[q.id]) ? S[q.id] : [S[q.id]];
+    const o = document.getElementById(q.id + '_o');
+    const show = sel.includes(q.other);
+    if (show && o.hidden) { o.hidden = false; o.focus(); }
+    if (!show) o.hidden = true;
+  }
+  save();
+});
+
+document.getElementById('copy').addEventListener('click', async () => {
+  const msg = document.getElementById('copymsg');
+  const text = summary();
+  try {
+    await navigator.clipboard.writeText(text);
+    msg.textContent = 'Copied. Now paste it in a message to me.';
+  } catch (e) {
+    const ta = document.getElementById('summary');
+    ta.focus(); ta.select();
+    msg.textContent = 'Copy did not work here. Use the box below instead.';
+  }
+});
+
+const confirmBox = document.getElementById('confirm');
+document.getElementById('reset').addEventListener('click', () => { confirmBox.hidden = false; });
+document.getElementById('no').addEventListener('click', () => { confirmBox.hidden = true; });
+document.getElementById('yes').addEventListener('click', () => {
+  S = {};
+  save(); restore();
+  confirmBox.hidden = true;
+  document.getElementById('copymsg').textContent = '';
+  window.scrollTo({top: 0});
+});
+
+restore();
+update();
+}
+</script>
+</body>
+</html>
