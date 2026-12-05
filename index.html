@@ -102,25 +102,12 @@ footer{padding-block:20px;color:var(--muted);font-size:14px}
 
 <section class="done" id="finish">
   <div class="wrap">
-    <h2>All done? Send me your answers</h2>
-    <p>Tap <b>Copy my answers</b>. Then open WhatsApp or Messenger, paste it into a message to me, and send it.</p>
+    <h2>All done? Send your answers to me</h2>
+    <p>Tap the button below. Your answers come straight to me. That's it.</p>
     <div class="btns">
-      <button class="go" id="copy" type="button">Copy my answers</button>
-      <span class="msg" id="copymsg" aria-live="polite"></span>
+      <button class="go" id="send" type="button">Send my answers</button>
     </div>
-    <p style="margin-top:20px">If copying does not work, press and hold inside the box below, choose <b>Select all</b>, then <b>Copy</b>.</p>
-    <label for="summary" class="sr" style="position:absolute;left:-9999px">Your answers</label>
-    <textarea id="summary" readonly></textarea>
-    <div class="btns">
-      <button class="ghost" id="reset" type="button">Start again</button>
-    </div>
-    <div class="confirm" id="confirm" hidden>
-      <p style="margin:0 0 4px">This deletes all your answers. Are you sure?</p>
-      <div class="btns" style="margin-top:8px">
-        <button class="go" id="yes" type="button">Yes, delete my answers</button>
-        <button class="ghost" id="no" type="button">No, keep them</button>
-      </div>
-    </div>
+    <p class="msg" id="sendmsg" aria-live="polite"></p>
   </div>
 </section>
 <footer><div class="wrap">Thank you for your time. If anything is confusing, just call me and we'll answer it together.</div></footer>
@@ -283,7 +270,6 @@ function update() {
   const n = ALL.filter(answered).length;
   document.getElementById('fill').style.width = (n / ALL.length * 100) + '%';
   document.getElementById('count').textContent = `${n} of ${ALL.length} answered`;
-  document.getElementById('summary').value = summary();
 }
 
 function save() {
@@ -307,28 +293,35 @@ form.addEventListener('input', e => {
   save();
 });
 
-document.getElementById('copy').addEventListener('click', async () => {
-  const msg = document.getElementById('copymsg');
-  const text = summary();
-  try {
-    await navigator.clipboard.writeText(text);
-    msg.textContent = 'Copied. Now paste it in a message to me.';
-  } catch (e) {
-    const ta = document.getElementById('summary');
-    ta.focus(); ta.select();
-    msg.textContent = 'Copy did not work here. Use the box below instead.';
-  }
+const W3F_KEY = '682506fd-4440-4f4c-a85e-fad072fda7ac';
+const sendBtn = document.getElementById('send');
+const sendMsg = document.getElementById('sendmsg');
+let sent = false;
+
+form.addEventListener('input', () => {
+  if (sent) { sent = false; sendBtn.textContent = 'Send my new answers'; sendMsg.textContent = ''; }
 });
 
-const confirmBox = document.getElementById('confirm');
-document.getElementById('reset').addEventListener('click', () => { confirmBox.hidden = false; });
-document.getElementById('no').addEventListener('click', () => { confirmBox.hidden = true; });
-document.getElementById('yes').addEventListener('click', () => {
-  S = {};
-  save(); restore();
-  confirmBox.hidden = true;
-  document.getElementById('copymsg').textContent = '';
-  window.scrollTo({top: 0});
+sendBtn.addEventListener('click', async () => {
+  if (!ALL.some(answered)) { sendMsg.textContent = 'Please answer some questions first.'; return; }
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending...';
+  sendMsg.textContent = '';
+  const who = (S.biz || S.name || 'someone').trim();
+  const body = {access_key: W3F_KEY, subject: 'Food app answers from ' + who, from_name: who};
+  ALL.forEach((q, i) => { const a = answerText(q); body[(i + 1) + '. ' + q.q] = a.length ? a.join(' | ') : '(skipped)'; });
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)});
+    const j = await r.json();
+    if (!j.success) throw new Error(j.message || 'failed');
+    sent = true;
+    sendBtn.textContent = 'Sent';
+    sendMsg.textContent = 'Thank you! Your answers reached me. You can close this page now.';
+  } catch (e) {
+    sendBtn.textContent = 'Send my answers';
+    sendMsg.textContent = 'It did not send. Check your internet, then tap the button again.';
+  }
+  sendBtn.disabled = false;
 });
 
 restore();
