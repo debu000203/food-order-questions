@@ -134,7 +134,8 @@ const PARTS = [
  ]},
  {t:'Your food', qs:[
   {id:'food', type:'many', q:'What food will you sell?', hint:'Tap all that fit.', opts:['Salads','Lunch or dinner boxes','Juice and smoothies','Diet meals (for example weight loss, keto, for diabetes)','Healthy snacks'], other:'Something else'},
-  {id:'cook', type:'one', q:'Who cooks the food?', hint:'This changes how much work it is to build, so it matters a lot.', opts:['Only me or my own kitchen','Other restaurants or cooks, and I sell their food','Both',NS]},
+  {id:'cook', type:'one', q:'Who cooks the food?', hint:'This changes how much work it is to build, so it matters a lot.', opts:['Only me or my own kitchen','Other restaurants or cooks, and I sell their food (each one must agree to work with you first)','Both',NS]},
+  {id:'deal', type:'one', q:'If you will sell food from other restaurants or cooks, have they agreed to work with you?', hint:'You need their permission, and a deal on how you share the money from each order. Skip this if only you cook.', opts:['Yes, they already agreed','Some agreed, I am still talking to others','Not yet, I will talk to them','I did not know I needed this']},
   {id:'items', type:'one', q:'About how many different foods will be on your menu?', opts:['Fewer than 10','10 to 30','More than 30',NS]},
   {id:'change', type:'one', q:'How often does your menu change?', opts:['It stays the same','Some foods change every day','It changes every week',NS]},
   {id:'cal', type:'one', q:'Do you want each food on the page to show its calories or what is in it?', opts:['Yes, for every food','Yes, for some foods','No',NS]}
