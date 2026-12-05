@@ -129,8 +129,8 @@ const PARTS = [
   {id:'city', type:'text', q:'Which city or area is your business in?'}
  ]},
  {t:'Your idea', qs:[
-  {id:'idea', type:'long', q:'In your own words, what do you want to make?', hint:'Write it like you would tell a friend. Example: "People see my salads on Facebook, tap a link, choose food, and my delivery boy brings it."'},
-  {id:'like', type:'long', q:'Is there an app or website you like that does something similar? What do you like about it?', hint:'Example: "Foodpanda, because ordering is easy." Write "none" if you can\'t think of one.'}
+  {id:'idea', type:'long', q:'Tell me your idea in your own words.', hint:'Write a few lines, like you would tell a friend. You can also skip this. Example: "People see my salads on Facebook, tap a link, choose food, and my delivery boy brings it."'},
+  {id:'like', type:'one', q:'Do you like any food ordering app?', opts:['Foodpanda','Pathao Food','No, I do not use any'], other:'Another app (write its name)'}
  ]},
  {t:'Your food', qs:[
   {id:'food', type:'many', q:'What food will you sell?', hint:'Tap all that fit.', opts:['Salads','Lunch or dinner boxes','Juice and smoothies','Diet meals (for example weight loss, keto, for diabetes)','Healthy snacks'], other:'Something else'},
@@ -150,14 +150,15 @@ const PARTS = [
   {id:'pre', type:'one', q:'Do you want customers to order ahead of time?', opts:['Yes, they should order ahead (for example, order today and get it tomorrow)','No, they should get it as soon as it is ready','I want both',NS]},
   {id:'slot', type:'one', q:'When customers order ahead, do you want them to pick the delivery time?', hint:'Skip this if people always get their food right away.', opts:['Yes, they can pick any time they want','Yes, but only from times I set (for example 12 to 1pm, or 7 to 8pm)','No, I want to decide the time and tell them',NS]},
   {id:'cutoff', type:'one', q:'If customers order for later, how early do you want them to place the order?', hint:'This gives you time to buy and cook. Skip this if people always get their food right away.', opts:['At least 1 hour before','At least 3 hours before','By the night before','At least 2 days before',NS], other:'Something else (tell me)'},
-  {id:'hours', type:'text', q:'What days and times do you want to take orders?', hint:'Example: Every day, 10am to 9pm. Closed on Fridays.'},
+  {id:'days', type:'one', q:'Which days do you want to take orders?', opts:['Every day','Every day except Friday','Sunday to Thursday only'], other:'Other days (write them)'},
+  {id:'times', type:'one', q:'Which meals do you want to deliver?', opts:['Lunch only','Dinner only','Lunch and dinner','Breakfast, lunch and dinner'], other:'Other times (write them)'},
   {id:'pay', type:'many', q:'How do you want customers to pay?', hint:'Payment happens outside the page, so you pay no extra fees.', opts:['Cash when the food arrives','They send money to my mobile wallet number (for example bKash or Nagad)'], other:'Another way'},
   {id:'fee', type:'one', q:'Do you want to charge for delivery?', opts:['No, I want delivery to be free','Yes, one fee for everyone',NS]},
-  {id:'min', type:'text', q:'Do you want a smallest order amount?', hint:'Example: "At least 2 items", or "No".'}
+  {id:'min', type:'one', q:'Do you want a smallest order amount?', hint:'Example: customers must buy at least 2 items, or spend at least a certain amount.', opts:['No, any order is fine',NS], other:'Yes (write the amount or number of items)'}
  ]},
  {t:'Delivery', qs:[
   {id:'rider', type:'one', q:'Who do you want to bring the food to customers?', opts:['My own delivery people','A delivery company','Customers come and pick it up','Not decided yet']},
-  {id:'area', type:'long', q:'Which areas do you want to deliver to?', hint:'Name the areas, or say how far. Example: "Within 5 km of my kitchen."'}
+  {id:'area', type:'one', q:'Where do you want to deliver?', opts:['Only near my kitchen (a few km)','My whole city',NS], other:'Only some areas (write their names)'}
  ]},
  {t:'After it is built', qs:[
   {id:'edit', type:'one', q:'Do you want to change foods and prices yourself?', opts:['Yes, I want to do it myself','No, I will ask you to do it',NS]},
@@ -165,19 +166,19 @@ const PARTS = [
  ]},
  {t:'How it looks', qs:[
   {id:'logo', type:'one', q:'Do you have a logo?', opts:['Yes','No, I need one','I do not need one']},
-  {id:'colors', type:'text', q:'What colours do you want it to have?', hint:'Example: green and white.'},
+  {id:'colors', type:'one', q:'What colours do you want it to have?', opts:['You choose for me','Green and white','Orange and white','The same colours as my logo'], other:'Other colours (write them)'},
   {id:'photos', type:'one', q:'Do you have good photos of your food?', opts:['Yes, lots','A few','No, I will take them']},
   {id:'lang', type:'one', q:'Which language do you want it in?', opts:['English','Bangla','Both'], other:'Another language'}
  ]},
  {t:'Time and money', qs:[
   {id:'ready', type:'one', q:'When do you want it ready?', opts:['Within 1 month','In 1 to 3 months','No rush']},
-  {id:'date', type:'text', q:'Is there a special date it must be ready by? Why?', hint:'Example: "My new kitchen opens on 1 March." Leave empty if there is none.'},
+  {id:'date', type:'one', q:'Is there a special date it must be ready by?', opts:['No special date'], other:'Yes (write the date and why)'},
   {id:'budget', type:'one', q:'How much do you want to spend to build it?', opts:['Tell me the price first','I would rather talk about it on the phone'], other:'I have a set amount (write it here)'},
   {id:'domain', type:'one', q:'Do you want your own web address, like yourshopname.com?', hint:'Your own address costs a small amount once a year. A free address works too, but looks less professional.', opts:['Yes, my own address','A free address is fine',NS]}
  ]},
  {t:'Last questions', qs:[
-  {id:'must', type:'many', q:'These are NOT in the first version, because each one costs extra every month or takes much longer to build. Do you want any of them from day one?', hint:'Tap only the ones you truly cannot start without.', opts:['No, the simple version is fine','An app to download from the Play Store or App Store','Ordering by chatting in Messenger','Paying by card on the page','Watching the delivery person on a map','Text messages (SMS) to customers','Customer accounts with passwords','Meal plans people pay for every month','Discount codes']},
-  {id:'top3', type:'long', q:'If the first version could only do 3 things, what do you want them to be?', hint:'This is the most useful question for me. Example: 1. Show my menu  2. Take orders  3. Cash on delivery.'},
+  {id:'must', type:'many', q:'These cost extra every month or take a long time to build, so they are not in the first version. Do you want any of them anyway?', hint:'Tap only the ones you truly cannot start without.', opts:['No, the simple version is fine','An app to download from the Play Store or App Store','Ordering by chatting in Messenger','Paying by card on the page','Watching the delivery person on a map','Text messages (SMS) to customers','Customer accounts with passwords','Meal plans people pay for every month','Discount codes']},
+  {id:'top3', type:'many', q:'Which 3 things are most important to you?', hint:'Tap 3.', opts:['Show my food with photos and prices','Ordering is very easy for customers','Customers can order ahead for a set time','Customers pay cash on delivery','It looks beautiful','I can see all orders in one place','I can change the menu myself']},
   {id:'else', type:'long', q:'Anything else you want me to know?'}
  ]}
 ];
