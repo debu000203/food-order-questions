@@ -10,6 +10,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14231a,#e9f1ea);--muted:light-dark(#4f5e53,#a3b4a7);--leaf:light-dark(#1d7a3c,#45b96c);--band:light-dark(#1d7a3c,#133d23);--soft:light-dark(#f3f8f3,#16231a);--line:light-dark(#c9d8cc,#2c3d31);--sel:light-dark(#e2f2e5,#1b3a25);--tom:light-dark(#d9411f,#ff6b4a);--note:light-dark(#fff4e0,#2b2412)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header{background:var(--band);color:#fff;padding-block:clamp(28px,5vw,56px) clamp(24px,4vw,44px)}
@@ -64,6 +65,7 @@ button:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
 .msg{font-weight:500;color:#ffd166}
 .confirm{background:rgba(0,0,0,.25);border-radius:12px;padding:14px 16px;margin-top:14px}
 footer{padding-block:20px;color:var(--muted);font-size:14px}
+@media(max-width:600px){.go{width:100%}}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 </head>
@@ -122,9 +124,9 @@ const PICS = {
 // type: text | long | one | many.  other: label of the choice that opens a text box.
 const PARTS = [
  {t:'About you', qs:[
-  {id:'name', type:'text', q:'What is your name?'},
+  {id:'name', type:'text', ac:'name', q:'What is your name?'},
   {id:'biz', type:'text', q:'What is your business called?', hint:'If you don\'t have a name yet, leave this empty.'},
-  {id:'phone', type:'text', q:'What phone or WhatsApp number can I reach you on?', hint:'Only so I can call you if something is unclear.'},
+  {id:'phone', type:'text', im:'tel', ac:'tel', q:'What phone or WhatsApp number can I reach you on?', hint:'Only so I can call you if something is unclear.'},
   {id:'now', type:'one', q:'Do you sell food right now?', opts:['Yes, I have a restaurant or kitchen','Yes, I cook and sell from home','No, I am just starting'], other:'Something else'},
   {id:'city', type:'text', q:'Which city or area is your business in?'}
  ]},
@@ -143,7 +145,7 @@ const PARTS = [
  {t:'How people will order', introPic:'web', intro:'To keep it quick and low-cost, I plan to make a simple ordering page. You put its link on your Facebook page. Customers tap the link, choose their food, and order. Nothing to download.', qs:[
   {id:'open', type:'one', q:'Do you want it to work this way?', opts:['Yes, I want it this way'], other:'No, I want something different (tell me what)'},
   {id:'fb', type:'one', q:'Do you have a Facebook page for your business now?', opts:['Yes','No, but I will make one','No']},
-  {id:'fblink', type:'text', q:'If you have one, paste the link to your Facebook page here.', hint:'On your page, tap Share, then Copy link.'},
+  {id:'fblink', type:'text', im:'url', q:'If you have one, paste the link to your Facebook page here.', hint:'On your page, tap Share, then Copy link.'},
   {id:'today', type:'many', q:'How do people order from you today?', hint:'Tap all that fit.', opts:['Messages on Facebook','Phone calls','WhatsApp','They come to my shop','I do not take orders yet'], other:'Another way'},
   {id:'perday', type:'one', q:'About how many orders do you get in a day now?', opts:['None yet','1 to 10','11 to 50','More than 50']}
  ]},
@@ -202,7 +204,7 @@ function optHtml(q, o, i) {
 function qHtml(q) {
   const hint = q.hint ? `<p class="hint">${esc(q.hint)}</p>` : '';
   let body = '';
-  if (q.type === 'text') body = `<input type="text" id="${q.id}" name="${q.id}" aria-label="${esc(q.q)}">`;
+  if (q.type === 'text') body = `<input type="text" id="${q.id}" name="${q.id}" aria-label="${esc(q.q)}"${q.im ? ` inputmode="${q.im}"` : ''} autocomplete="${q.ac || 'off'}">`;
   else if (q.type === 'long') body = `<textarea id="${q.id}" name="${q.id}" aria-label="${esc(q.q)}"></textarea>`;
   else {
     const opts = q.opts.slice();
