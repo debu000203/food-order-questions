@@ -149,7 +149,7 @@ const PARTS = [
  {t:'Ordering and paying', qs:[
   {id:'pre', type:'one', q:'Do you want customers to order ahead of time?', opts:['Yes, they should order ahead (for example, order today and get it tomorrow)','No, they should get it as soon as it is ready','I want both',NS]},
   {id:'slot', type:'one', q:'When customers order ahead, do you want them to pick the delivery time?', hint:'Skip this if people always get their food right away.', opts:['Yes, they can pick any time they want','Yes, but only from times I set (for example 12 to 1pm, or 7 to 8pm)','No, I want to decide the time and tell them',NS]},
-  {id:'cutoff', type:'text', q:'How early do you want people to order?', hint:'Example: "By 10pm the night before" or "At least 3 hours before". Skip this if people always get their food right away.'},
+  {id:'cutoff', type:'one', q:'If customers order for later, how early do you want them to place the order?', hint:'This gives you time to buy and cook. Skip this if people always get their food right away.', opts:['At least 1 hour before','At least 3 hours before','By the night before','At least 2 days before',NS], other:'Something else (tell me)'},
   {id:'hours', type:'text', q:'What days and times do you want to take orders?', hint:'Example: Every day, 10am to 9pm. Closed on Fridays.'},
   {id:'pay', type:'many', q:'How do you want customers to pay?', hint:'Payment happens outside the page, so you pay no extra fees.', opts:['Cash when the food arrives','They send money to my mobile wallet number (for example bKash or Nagad)'], other:'Another way'},
   {id:'fee', type:'one', q:'Do you want to charge for delivery?', opts:['No, I want delivery to be free','Yes, one fee for everyone',NS]},
