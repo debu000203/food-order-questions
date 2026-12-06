@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food App: Last Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14231a,#e9f1ea);--muted:light-dark(#4f5e53,#a3b4a7);--leaf:light-dark(#1d7a3c,#45b96c);--band:light-dark(#1d7a3c,#133d23);--soft:light-dark(#f3f8f3,#16231a);--line:light-dark(#c9d8cc,#2c3d31);--sel:light-dark(#e2f2e5,#1b3a25);--tom:light-dark(#d9411f,#ff6b4a);--note:light-dark(#fff4e0,#2b2412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--band);color:#fff;padding-block:clamp(28px,5vw,56px) clamp(24px,4vw,44px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:700}
+header p{margin:0 0 8px;max-width:34em}
+.rules{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px}
+.rules li{padding-left:28px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:16px;border-radius:50%;background:#ffd166}
+.bowl{width:150px;height:auto}
+@media(max-width:600px){.bowl{display:none}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+.track{flex:1;height:10px;border-radius:5px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--leaf);transition:width .3s}
+.count{font-size:15px;white-space:nowrap;color:var(--muted)}
+section.part{padding-block:36px 8px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--leaf);padding-bottom:8px;margin-bottom:8px}
+h2{font-size:clamp(24px,4vw,30px);line-height:1.15;margin:0;letter-spacing:-.01em}
+.pn{font-size:15px;color:var(--muted);white-space:nowrap}
+.intro{background:var(--note);border-radius:12px;padding:14px 16px;margin:16px 0 4px}
+.intro svg{display:block;width:100%;max-width:280px;height:110px;margin:0 auto 10px}
+.intro p{margin:0}
+fieldset{border:0;margin:0;padding:24px 0 8px;border-bottom:1px solid var(--line)}
+legend{font-weight:500;font-size:19px;line-height:1.35;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--muted);margin:2px 0 12px;font-size:16px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts.pics{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--soft);cursor:pointer;line-height:1.35}
+.opt:hover{border-color:var(--leaf)}
+.opt input{width:22px;height:22px;flex:none;accent-color:var(--leaf);margin:0}
+.opt:has(input:checked){border-color:var(--leaf);background:var(--sel)}
+.opt:has(input:focus-visible){outline:3px solid var(--tom);outline-offset:2px}
+.pics .opt{flex-direction:column;align-items:stretch;text-align:left;padding:14px}
+.pics .opt svg{width:100%;height:96px}
+.pics .row{display:flex;gap:10px;align-items:flex-start}
+.pics .row input{margin-top:2px}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+textarea{min-height:110px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--leaf);box-shadow:0 0 0 3px var(--sel)}
+.other{margin-top:8px}
+.done{background:var(--band);color:#fff;margin-top:48px;padding-block:40px 56px}
+.done h2{color:#fff}
+.done p{max-width:36em}
+.done textarea{min-height:260px;font-size:15px;line-height:1.5;background:var(--bg);color:var(--ink);border-color:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+button{font:inherit;font-weight:500;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid #fff;cursor:pointer}
+.go{background:var(--tom);border-color:var(--tom);color:#fff;font-size:18px}
+.ghost{background:transparent;color:#fff}
+button:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.msg{font-weight:500;color:#ffd166}
+.confirm{background:rgba(0,0,0,.25);border-radius:12px;padding:14px 16px;margin-top:14px}
+footer{padding-block:20px;color:var(--muted);font-size:14px}
+@media(max-width:600px){.go{width:100%}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+.intro ul{margin:8px 0 8px;padding-left:22px}
+.intro li{margin-bottom:4px}
+.intro p+p{margin-top:8px}
+textarea.other{min-height:130px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>Last questions before I start building</h1>
+      <p>Thank you for your first answers. They helped a lot. I need a few more details to build your ordering page.</p>
+      <ul class="rules">
+        <li>Most questions are just a tap.</li>
+        <li>You can skip any question.</li>
+        <li>Some things, like your logo and menu, are easier to send on WhatsApp. The questions tell you when.</li>
+        <li>Your answers stay saved on this phone if you stop and come back.</li>
+      </ul>
+    </div>
+    <svg class="bowl" viewBox="0 0 150 130" aria-hidden="true">
+      <circle cx="52" cy="52" r="20" fill="#ffd166"/><circle cx="96" cy="44" r="22" fill="#e2462a"/><circle cx="74" cy="34" r="18" fill="#7fd18b"/>
+      <path d="M40 58c8-22 24-28 34-16" stroke="#bff0c6" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M104 62c-4-18 8-30 22-26" stroke="#ffb020" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M10 62h130c0 34-28 56-65 56S10 96 10 62z" fill="#fff"/>
+      <path d="M10 62h130c-2 8-6 16-12 22H22c-6-6-10-14-12-22z" fill="#e7efe8"/>
+      <rect x="54" y="116" width="42" height="8" rx="4" fill="#fff"/>
+    </svg>
+  </div>
+</header>
+
+<div class="bar" role="status" aria-live="polite">
+  <div class="wrap">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="count" id="count">0 answered</span>
+  </div>
+</div>
+
+<main class="wrap" id="form"></main>
+
+<section class="done" id="finish">
+  <div class="wrap">
+    <h2>All done? Send your answers to me</h2>
+    <p>Tap the button below. Your answers come straight to me. Then send me your logo and menu on WhatsApp if you haven't yet.</p>
+    <div class="btns">
+      <button class="go" id="send" type="button">Send my answers</button>
+    </div>
+    <p class="msg" id="sendmsg" aria-live="polite"></p>
+  </div>
+</section>
+<footer><div class="wrap">Thank you for your time. If anything is confusing, just call me and we'll answer it together.</div></footer>
+
+<script>
+{
+const NS = 'Not sure';
+const WA = 'I will send it on WhatsApp';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// type: text | long | one | many.  other: label of the choice that opens a text box (otherLong: a big box).
+const PARTS = [
+ {t:'Delivery times', qs:[
+  {id:'bfast', type:'one', q:'What time do you want to deliver breakfast?', opts:['7am to 10am','8am to 11am','I do not want to deliver breakfast'], other:'Another time (write it here)'},
+  {id:'lunch', type:'one', q:'What time do you want to deliver lunch?', opts:['12pm to 3pm','1pm to 4pm','I do not want to deliver lunch'], other:'Another time (write it here)'},
+  {id:'dinner', type:'one', q:'What time do you want to deliver dinner?', opts:['7pm to 10pm','8pm to 11pm','I do not want to deliver dinner'], other:'Another time (write it here)'}
+ ]},
+ {t:'Your packages', qs:[
+  {id:'pkgs', type:'one', q:'For each package, what is the price and what is in it?', hint:'Write how many meals a day and which meals. Example: "7-Day Weight Loss Package: 5,000 taka, lunch and dinner every day."', opts:['I will send the details on WhatsApp'], other:'I will write them here', otherLong:true},
+  {id:'pkgdays', type:'one', q:'Which days do you want to deliver package meals?', opts:['Every day','Every day except Friday',NS], other:'Other days (write it here)'},
+  {id:'start', type:'one', q:'Do you want customers to choose the day their package starts?', opts:['Yes, they choose the start day','No, I will tell them the start day',NS]},
+  {id:'pkgpay', type:'one', q:'Do you want customers to pay before their package starts?', opts:['Yes, the full amount before it starts','Half before it starts, half later','No, they can pay later',NS]},
+  {id:'custom', type:'many', q:'For the Custom Calorie Package, what do you want to ask the customer?', hint:'Tap all that fit.', opts:['Their weight','Their height','Their age','Their goal (for example lose weight or build muscle)','How many calories they want each day','Foods they cannot eat (allergies)','Health problems (for example diabetes)'], other:'Something else (write it here)'}
+ ]},
+ {t:'Your menu and photos', qs:[
+  {id:'menu', type:'one', q:'Please give me your menu, with the price and calories of each food.', hint:'A photo of a paper menu is fine.', opts:['I will send a photo or file on WhatsApp'], other:'I will write it here', otherLong:true},
+  {id:'bn', type:'one', q:'The page will be in English and Bangla. Who do you want to write the Bangla food names?', opts:['I will give you the Bangla names','You can translate them',NS]},
+  {id:'photos', type:'one', q:'When will your food photos be ready?', opts:['Within 1 week','In 2 to 3 weeks','I do not know yet']},
+  {id:'nophoto', type:'one', q:'If the photos are not ready in time, do you want to open the page first and add photos later?', opts:['Yes, open it first and add photos later','No, wait until the photos are ready']}
+ ]},
+ {t:'Orders, payment and delivery', qs:[
+  {id:'fee', type:'text', q:'How much do you want to charge for delivery?', hint:'Write the amount in taka. Example: 60', im:'numeric'},
+  {id:'wallet', type:'text', q:'Which bKash or Nagad number do you want customers to send money to?', hint:'If you have both, write both.', im:'tel'},
+  {id:'wtype', type:'one', q:'Is that a personal number or a merchant number?', hint:'This matters because a personal number can get limited if it gets many business payments.', opts:['Personal number','Merchant number',NS]},
+  {id:'company', type:'text', q:'Which delivery company do you use?', hint:'Write "not yet" if you have not chosen one.'},
+  {id:'handoff', type:'one', q:'When you get an order now, how do you give it to the delivery company?', opts:['I call them','I put it in their app or website','I message them on WhatsApp','Their rider comes to my shop',NS], other:'Another way (write it here)'},
+  {id:'pickup', type:'one', q:'Do you want customers to be able to pick up food from your shop too?', opts:['Yes, they can pick up too','No, delivery only']},
+  {id:'address', type:'long', q:'What is your shop or kitchen address?', hint:'Only needed if customers can pick up, or if you want the address on the page.'},
+  {id:'custphone', type:'text', q:'Which phone number do you want customers to see on the page?', im:'tel', ac:'tel'},
+  {id:'alert', type:'many', q:'All orders will be saved in one list you can open on your phone. When a new order comes in, how do you want to be told?', hint:'You can tap more than one.', opts:['By email (free)','The customer sends the order to my WhatsApp from their phone (free)','An automatic WhatsApp message to me (costs money every month)']},
+  {id:'alertto', type:'text', q:'Which email address or WhatsApp number do you want order alerts sent to?', ac:'email'}
+ ]},
+ {t:'Your accounts and website', qs:[
+  {id:'gmail', type:'one', q:'Do you have a Gmail account?', hint:'You need one to change foods and prices and see your orders on your phone.', opts:['No, please help me make one'], other:'Yes, my Gmail is (write it here)'},
+  {id:'logo', type:'one', q:'Please send me your logo on WhatsApp, in the best quality you have.', opts:[WA,'I already sent it','I do not have a good copy']},
+  {id:'domain', type:'long', q:'What name do you want for your website?', hint:'Example: gohealthy.com.bd or gohealthybd.com. Write 2 or 3 ideas in case your first choice is already taken.'},
+  {id:'owndomain', type:'one', q:'Do you already own a website name?', opts:['No'], other:'Yes (write it here)'},
+  {id:'fbpage', type:'one', q:'Is your Facebook page ready?', opts:['Not yet, I will send you the link when it is ready'], other:'Yes, here is the link (write it here)'}
+ ]},
+ {t:'The extras you picked', intro:'In the first form you picked 3 things that are not in the simple version. Here is what I can do instead.', qs:[
+  {id:'msgr', type:'one', q:'Ordering by chatting in Messenger costs a lot to build. Instead, I can add a free "Message us" button that opens your Messenger chat. Is that OK?', opts:['Yes, that is fine','No, I need Messenger ordering (let\'s talk about the price)']},
+  {id:'plans', type:'one', q:'For monthly meal plans, customers can order your 7, 15 and 30 day packages and pay by cash or bKash. Paying automatically every month by card is not included. Is that OK?', opts:['Yes, that is fine','No, I need automatic monthly payment (let\'s talk about the price)']},
+  {id:'codes', type:'one', q:'I can add simple discount codes for a small extra price. Do you want them?', opts:['Yes, add them in the first version','Later, not in the first version','No, I do not need them']}
+ ]},
+ {t:'Costs', introHtml:`<p><b>Costs you will pay:</b></p><ul>
+   <li>Building the page, and looking after it every month. I will send you my price.</li>
+   <li>Your website name (like gohealthy.com.bd) costs a small amount every year. You pay this every year, or the page stops working.</li>
+   <li>bKash or Nagad fees and delivery company charges are between you and them.</li></ul>
+   <p><b>These are free:</b> putting the page online, your menu and order list, and email order alerts.</p>`, qs:[
+  {id:'costok', type:'one', q:'Is that OK for you?', opts:['Yes, that is OK','I have questions about the costs (we can talk on the phone)']},
+  {id:'else', type:'long', q:'Anything else you want me to know?'}
+ ]}
+];
+
+const ALL = PARTS.flatMap(p => p.qs);
+const KEY = 'food-app-followup-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+
+function optHtml(q, o, i) {
+  const t = q.type === 'one' ? 'radio' : 'checkbox';
+  const id = q.id + '_' + i;
+  return `<label class="opt" for="${id}"><input type="${t}" id="${id}" name="${q.id}" value="${esc(o)}"><span>${esc(o)}</span></label>`;
+}
+
+function qHtml(q) {
+  const hint = q.hint ? `<p class="hint">${esc(q.hint)}</p>` : '';
+  let body = '';
+  if (q.type === 'text') body = `<input type="text" id="${q.id}" name="${q.id}" aria-label="${esc(q.q)}"${q.im ? ` inputmode="${q.im}"` : ''} autocomplete="${q.ac || 'off'}">`;
+  else if (q.type === 'long') body = `<textarea id="${q.id}" name="${q.id}" aria-label="${esc(q.q)}"></textarea>`;
+  else {
+    const opts = q.opts.slice();
+    if (q.other) opts.push(q.other);
+    body = `<div class="opts">${opts.map((o, i) => optHtml(q, o, i)).join('')}</div>`;
+    if (q.other) body += q.otherLong
+      ? `<textarea class="other" id="${q.id}_o" data-o="${q.id}" placeholder="Write it here" aria-label="${esc(q.other)}" hidden></textarea>`
+      : `<input type="text" class="other" id="${q.id}_o" data-o="${q.id}" placeholder="Write it here" aria-label="${esc(q.other)}" hidden>`;
+  }
+  return `<fieldset id="q-${q.id}"><legend>${esc(q.q)}</legend>${hint}${body}</fieldset>`;
+}
+
+const intro = p => p.introHtml ? `<div class="intro">${p.introHtml}</div>` : p.intro ? `<div class="intro"><p>${esc(p.intro)}</p></div>` : '';
+const form = document.getElementById('form');
+form.innerHTML = PARTS.map((p, i) =>
+  `<section class="part"><div class="ph"><h2>${esc(p.t)}</h2><span class="pn">Part ${i + 1} of ${PARTS.length}</span></div>${intro(p)}${p.qs.map(qHtml).join('')}</section>`
+).join('');
+
+function restore() {
+  for (const q of ALL) {
+    const v = S[q.id];
+    if (q.type === 'text' || q.type === 'long') { document.getElementById(q.id).value = v || ''; continue; }
+    const vals = Array.isArray(v) ? v : (v ? [v] : []);
+    form.querySelectorAll(`input[name="${q.id}"]`).forEach(inp => { inp.checked = vals.includes(inp.value); });
+    if (q.other) {
+      const o = document.getElementById(q.id + '_o');
+      o.value = S[q.id + '_o'] || '';
+      o.hidden = !vals.includes(q.other);
+    }
+  }
+}
+
+function read(q) {
+  if (q.type === 'text' || q.type === 'long') return document.getElementById(q.id).value;
+  const c = [...form.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i => i.value);
+  return q.type === 'one' ? (c[0] || '') : c;
+}
+
+function answered(q) {
+  const v = S[q.id];
+  return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
+}
+
+function answerText(q) {
+  const v = S[q.id];
+  let list = Array.isArray(v) ? v.slice() : (v ? [v] : []);
+  if (q.other && list.includes(q.other)) {
+    const o = (S[q.id + '_o'] || '').trim();
+    list = list.map(x => x === q.other ? (o ? q.other.replace(/ \(write it here\)/, '') + ': ' + o : q.other) : x);
+  }
+  return list.map(x => String(x).trim()).filter(Boolean);
+}
+
+function update() {
+  const n = ALL.filter(answered).length;
+  document.getElementById('fill').style.width = (n / ALL.length * 100) + '%';
+  document.getElementById('count').textContent = `${n} of ${ALL.length} answered`;
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  update();
+}
+
+form.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.o) { S[t.dataset.o + '_o'] = t.value; save(); return; }
+  const q = ALL.find(x => x.id === t.name);
+  if (!q) return;
+  S[q.id] = read(q);
+  if (q.other) {
+    const sel = Array.isArray(S[q.id]) ? S[q.id] : [S[q.id]];
+    const o = document.getElementById(q.id + '_o');
+    const show = sel.includes(q.other);
+    if (show && o.hidden) { o.hidden = false; o.focus(); }
+    if (!show) o.hidden = true;
+  }
+  save();
+});
+
+const W3F_KEY = '682506fd-4440-4f4c-a85e-fad072fda7ac';
+const sendBtn = document.getElementById('send');
+const sendMsg = document.getElementById('sendmsg');
+let sent = false;
+
+form.addEventListener('input', () => {
+  if (sent) { sent = false; sendBtn.textContent = 'Send my new answers'; sendMsg.textContent = ''; }
+});
+
+sendBtn.addEventListener('click', async () => {
+  if (!ALL.some(answered)) { sendMsg.textContent = 'Please answer some questions first.'; return; }
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending...';
+  sendMsg.textContent = '';
+  const body = {access_key: W3F_KEY, subject: 'Food app follow-up answers', from_name: 'Food app follow-up'};
+  ALL.forEach((q, i) => { const a = answerText(q); body[(i + 1) + '. ' + q.q] = a.length ? a.join(' | ') : '(skipped)'; });
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)});
+    const j = await r.json();
+    if (!j.success) throw new Error(j.message || 'failed');
+    sent = true;
+    sendBtn.textContent = 'Sent';
+    sendMsg.textContent = 'Thank you! Your answers reached me. You can close this page now.';
+  } catch (e) {
+    sendBtn.textContent = 'Send my answers';
+    sendMsg.textContent = 'It did not send. Check your internet, then tap the button again.';
+  }
+  sendBtn.disabled = false;
+});
+
+restore();
+update();
+}
+</script>
+</body>
+</html>
